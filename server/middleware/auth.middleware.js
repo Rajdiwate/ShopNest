@@ -9,30 +9,27 @@ export const verifyJWT = async(req,res,next)=>{
         if(!token){
             return next(new ApiError("Please Login to Access" ,401))
         }
-        
-        const decodedToken = jwt.verify(token , process.env.ACCESS_TOKEN_SECRET )
-        const user = await User.findById(decodedToken?._id).select('-refershToken')
 
+        const decodedToken = jwt.verify(token , process.env.ACCESS_TOKEN_SECRET )
+        const user = await User.findById(decodedToken?._id).select('-password -refreshToken')
 
         if(!user){
-            return new ApiError(401 , "Access Token is Invalid or Expired")
+            return next(new ApiError("Access Token is Invalid or Expired", 401))
         }
 
         req.user = user;
         next()
 
     } catch (error) {
-        return new ApiError(error?.message || " Invalid Access Token" )
+        // An expired or tampered token must answer 401 so the client can refresh it.
+        return next(new ApiError(error?.message || "Invalid Access Token", 401))
     }
 }
 
 export const authorizeRoles = (...roles)=>{
     return (req,res,next)=>{
-        if(!roles.includes(req.user.role)){  //should run for req.user.role == "user"
-            // if req.user.role == "user"  then this if condition will be !false=>true
-            //but if role is admin,then roles.include("admin") =>  !true=> false (this will not enter the if block)
-
-            next(new ApiError(`Role ${req.user.role} is not allowed to access this resource` , 403))
+        if(!roles.includes(req.user.role)){
+            return next(new ApiError(`Role ${req.user.role} is not allowed to access this resource` , 403))
         }
         next();
     }

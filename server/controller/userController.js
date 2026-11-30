@@ -8,6 +8,18 @@ import fs from 'fs'
 
 
 
+const PRIVATE_FIELDS = "-password -refreshToken -resetPasswordToken -resetPasswordExpiry"
+
+// The user as it may be sent to the browser: no password hash, tokens or reset data.
+const sanitizeUser = (user) => {
+    const userObject = user.toObject();
+    delete userObject.password;
+    delete userObject.refreshToken;
+    delete userObject.resetPasswordToken;
+    delete userObject.resetPasswordExpiry;
+    return userObject;
+}
+
 //generate Access and Refresh TOkens
 const generateTokens = async (userId) => {
     try {
@@ -46,6 +58,7 @@ const registerUser = async (req, res, next) => {
         let user = null;
         if (avatarLoacalPath) {
             const avatarInstance = await uploadToCloudinary(avatarLoacalPath)
+            if (!avatarInstance) return next(new ApiError("Avatar upload failed", 500))
             try {
                 user = await User.create({ name, email, password, avatar: { public_id: avatarInstance.public_id, url: avatarInstance.url } })
             } catch (error) {
@@ -59,7 +72,7 @@ const registerUser = async (req, res, next) => {
         }
 
 
-        const createdUser = await User.findById(user._id).select("-password -refreshToken")
+        const createdUser = await User.findById(user._id).select(PRIVATE_FIELDS)
 
         if (!createdUser) {
             return next(new ApiError("Something went wrong while creating user", 500))
@@ -102,15 +115,14 @@ const loginUser = async (req, res, next) => {
 
         const { AT, RT } = await generateTokens(user._id)
         const options = {
-            maxAge: new Date(Date.now() + (process.env.COOKIE_EXPIRE * 24 * 60 * 60 * 1000)),
+            maxAge: process.env.COOKIE_EXPIRE * 24 * 60 * 60 * 1000,
             httpOnly: true,
             // secure: true
         }
 
-        const userObject = user.toObject();
-        delete userObject.password;
+        const userObject = sanitizeUser(user);
 
-        return res.status(200).cookie("accessToken", AT, options).cookie("refreshToken", RT, options).json({ success: true, userObject })
+        return res.status(200).cookie("accessToken", AT, options).cookie("refreshToken", RT, options).json({ success: true, user: userObject })
 
     } catch (error) {
         return next(new ApiError(error.message, 500))
@@ -122,7 +134,7 @@ const logoutUser = async (req, res, next) => {
     try {
         const userId = req.user._id;
         await User.findByIdAndUpdate(userId, {
-            $set: { refreshToken: undefined }
+            $unset: { refreshToken: 1 }
         })
 
         const options = {
@@ -154,7 +166,7 @@ const refreshAccessToken = async (req, res, next) => {
         //check if the incoming refreshToken is same as that stored in db
         if (incommingRefreshToken.trim() != user.refreshToken) return next(new ApiError("Refresh Token is expired or Used", 400));
 
-        const { AT, RT } = generateTokens(userId);
+        const { AT, RT } = await generateTokens(userId);
 
         const options = {
             expires: new Date(Date.now() + process.env.COOKIE_EXPIRE * 24 * 60 * 60 * 1000),
@@ -194,15 +206,14 @@ const changePassword = async (req, res, next) => {
         //login the user
         const { AT, RT } = await generateTokens(user._id)
         const options = {
-            maxAge: new Date(Date.now() + (process.env.COOKIE_EXPIRE * 24 * 60 * 60 * 1000)),
+            maxAge: process.env.COOKIE_EXPIRE * 24 * 60 * 60 * 1000,
             httpOnly: true,
             // secure: true
         }
 
-        const userObject = user.toObject();
-        delete userObject.password;
+        const userObject = sanitizeUser(user);
 
-        return res.status(200).cookie("accessToken", AT, options).cookie("refreshToken", RT, options).json({ success: true, userObject })
+        return res.status(200).cookie("accessToken", AT, options).cookie("refreshToken", RT, options).json({ success: true, user: userObject })
 
     } catch (error) {
         return next(new ApiError(error.message, 500))
@@ -276,13 +287,12 @@ const resetPassword = async (req, res, next) => {
         //login User
         const { AT, RT } = await generateTokens(user._id)
         const options = {
-            maxAge: new Date(Date.now() + (process.env.COOKIE_EXPIRE * 24 * 60 * 60 * 1000)),
+            maxAge: process.env.COOKIE_EXPIRE * 24 * 60 * 60 * 1000,
             httpOnly: true,
             // secure: true
         }
 
-        const userObject = user.toObject();
-        delete userObject.password;
+        const userObject = sanitizeUser(user);
 
         return res.status(200).cookie("accessToken", AT, options).cookie("refreshToken", RT, options).json({ success: true, user : userObject })
 
@@ -295,7 +305,7 @@ const resetPassword = async (req, res, next) => {
 //get user details
 const getCurrentUser = async (req, res, next) => {
     try {
-        const user = await User.findById(req.user._id).select("-password -refreshToken")
+        const user = await User.findById(req.user._id).select(PRIVATE_FIELDS)
         return res.status(200).json({
             success: true,
             user
@@ -327,6 +337,7 @@ const updateProfile = async (req, res, next) => {
             }
 
             const uploadedAvatar = await uploadToCloudinary(avatarLoacalPath)
+            if (!uploadedAvatar) return next(new ApiError("Avatar upload failed", 500))
             updateFields.avatar = {public_id : uploadedAvatar.public_id , url: uploadedAvatar.url}
             
         }
@@ -335,7 +346,7 @@ const updateProfile = async (req, res, next) => {
             req.user._id,
             { $set: updateFields },
             { runValidators: true, new: true }
-        ).select("-password -refreshToken");
+        ).select(PRIVATE_FIELDS);
 
         return res.status(200).json({
             success: true,
@@ -350,7 +361,7 @@ const updateProfile = async (req, res, next) => {
 //Get All Users (Admin)
 const getAllUsers = async (req, res, next) => {
     try {
-        const users = await User.find();
+        const users = await User.find().select(PRIVATE_FIELDS).sort({ createdAt: -1 });
         res.status(200).json({ success: true, users });
 
     } catch (error) {
@@ -362,7 +373,7 @@ const getAllUsers = async (req, res, next) => {
 const getDetails = async (req, res, next) => {
     try {
         const id = req.params.id
-        const user = await User.findById(id).select("-password -refreshToken");
+        const user = await User.findById(id).select(PRIVATE_FIELDS);
         if (!user) {
             return next(new ApiError("No user Found", 400))
         }
@@ -380,13 +391,16 @@ const getDetails = async (req, res, next) => {
 //Update User Role (Admin)
 const updateUserRole = async (req, res, next) => {
     try {
-        const userData = {
-            name: req.body.name,
-            email: req.body.email,
-            role: req.body.role
+        // Only the fields that were sent; Mongoose would drop undefined ones anyway.
+        const userData = {}
+        for (const key of ["name", "email", "role"]) {
+            if (req.body[key] !== undefined) userData[key] = req.body[key]
+        }
+        if (userData.role && !["user", "admin"].includes(userData.role)) {
+            return next(new ApiError("Role must be user or admin", 400))
         }
 
-        const user = await User.findByIdAndUpdate(req.params.id, userData, { new: true, runValidators: true })
+        const user = await User.findByIdAndUpdate(req.params.id, userData, { new: true, runValidators: true }).select(PRIVATE_FIELDS)
         if(!user){
             return next(new ApiError("No Such user exists" , 400))
         }
@@ -407,8 +421,12 @@ const deleteUser = async (req, res, next) => {
             return next(new ApiError("No user Exists" , 400))
         }
 
+        if (user._id.toString() === req.user._id.toString()) {
+            return next(new ApiError("You cannot delete your own account", 400))
+        }
+
         await deleteCloudinary(user.avatar?.public_id);
-        await User.deleteOne(req.params.id)
+        await User.deleteOne({ _id: req.params.id })
 
         return res.status(200).json({ success: true , message : "User deleted Successfully" })
 
