@@ -1,6 +1,7 @@
 import { api } from './api';
 import { cartApi } from './cartApi';
-import type { Order, OrderStatus, PaymentMethod, ShippingInfo } from '../types';
+import type { RazorpaySuccess } from '../lib/razorpay';
+import type { Order, OrderStatus, OrderWithPayment, PaymentConfig, PaymentMethod, ShippingInfo } from '../types';
 
 export interface NewOrder {
   shippingInfo: ShippingInfo;
@@ -12,7 +13,8 @@ const toOrder = (response: { order: Order }) => response.order;
 
 export const ordersApi = api.injectEndpoints({
   endpoints: (build) => ({
-    createOrder: build.mutation<Order, NewOrder>({
+    /** For a Razorpay order the response also carries `payment`, to open Checkout with. */
+    createOrder: build.mutation<OrderWithPayment, NewOrder>({
       query: ({ shippingInfo, orderItems, paymentMethod }) => ({
         url: '/order/new',
         method: 'POST',
@@ -23,14 +25,10 @@ export const ordersApi = api.injectEndpoints({
             phoneNo: Number(shippingInfo.phoneNo),
           },
           orderItems,
-          // No payment gateway yet: card payments are simulated (see NOTES.md).
-          paymentInfo:
-            paymentMethod === 'card'
-              ? { id: `DEMO-CARD-${Date.now()}`, status: 'Paid' }
-              : { id: `COD-${Date.now()}`, status: 'Pending' },
+          paymentMethod,
         },
       }),
-      transformResponse: toOrder,
+      transformResponse: ({ order, payment }: OrderWithPayment) => ({ order, payment }),
       invalidatesTags: ['Orders', 'AdminOrders'],
       async onQueryStarted(_, { dispatch, queryFulfilled }) {
         const { data } = await queryFulfilled;
@@ -41,7 +39,29 @@ export const ordersApi = api.injectEndpoints({
             cart.totalPrice = 0;
           }),
         );
-        dispatch(ordersApi.util.upsertQueryData('getOrder', data._id, data));
+        dispatch(ordersApi.util.upsertQueryData('getOrder', data.order._id, data.order));
+      },
+    }),
+    getPaymentConfig: build.query<PaymentConfig, void>({
+      query: () => '/payment/config',
+    }),
+    /** Checkout details to pay for an unpaid online order; no `payment` if it turned out paid. */
+    startPayment: build.mutation<OrderWithPayment, string>({
+      query: (id) => ({ url: `/order/${id}/pay`, method: 'POST' }),
+      transformResponse: ({ order, payment }: OrderWithPayment) => ({ order, payment }),
+      async onQueryStarted(id, { dispatch, queryFulfilled }) {
+        const { data } = await queryFulfilled;
+        if (!data.payment) dispatch(ordersApi.util.invalidateTags(['Orders', 'AdminOrders', { type: 'Order', id }]));
+      },
+    }),
+    /** Sends what Checkout returned; the API checks the signature and marks the order paid. */
+    verifyPayment: build.mutation<Order, RazorpaySuccess & { id: string }>({
+      query: ({ id, ...body }) => ({ url: `/order/${id}/pay/verify`, method: 'POST', body }),
+      transformResponse: toOrder,
+      async onQueryStarted({ id }, { dispatch, queryFulfilled }) {
+        const { data } = await queryFulfilled;
+        dispatch(ordersApi.util.upsertQueryData('getOrder', id, data));
+        dispatch(ordersApi.util.invalidateTags(['Orders', 'AdminOrders']));
       },
     }),
     getMyOrders: build.query<Order[], void>({
@@ -72,6 +92,9 @@ export const ordersApi = api.injectEndpoints({
 
 export const {
   useCreateOrderMutation,
+  useGetPaymentConfigQuery,
+  useStartPaymentMutation,
+  useVerifyPaymentMutation,
   useGetMyOrdersQuery,
   useGetOrderQuery,
   useGetAllOrdersQuery,

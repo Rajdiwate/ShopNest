@@ -13,7 +13,9 @@ export function loadCheckout(): CheckoutState {
   const fallback: CheckoutState = { shippingInfo: null, paymentMethod: 'cod' };
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? 'null') as Partial<CheckoutState> | null;
-    return saved ? { ...fallback, ...saved } : fallback;
+    if (!saved) return fallback;
+    // "card" was the demo method before Razorpay.
+    return { ...fallback, ...saved, paymentMethod: saved.paymentMethod === 'razorpay' ? 'razorpay' : 'cod' };
   } catch {
     return fallback;
   }

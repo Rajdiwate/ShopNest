@@ -18,7 +18,8 @@ import { StatusChip } from '../../components/atoms/StatusChip';
 import { PaymentChip } from '../../components/atoms/admin/PaymentChip';
 import { ConfirmDialog } from '../../components/molecules/ConfirmDialog';
 import { OrderStatusControl } from '../../components/molecules/admin/OrderStatusControl';
-import { itemCount, orderCustomer, paymentMethodLabel } from '../../components/organisms/admin/orderHelpers';
+import { itemCount, orderCustomer } from '../../components/organisms/admin/orderHelpers';
+import { paymentMethodLabel } from '../../lib/payments';
 import { useDeleteOrderMutation, useGetOrderQuery, useUpdateOrderStatusMutation } from '../../services/ordersApi';
 import { useNotify } from '../../hooks/useNotify';
 import { formatDateTime, formatPrice, shortId } from '../../lib/format';
@@ -193,6 +194,7 @@ export default function AdminOrderDetailPage() {
                     </Typography>
                   }
                 />
+                {order.paidAt && <Row label="Paid" value={formatDateTime(order.paidAt)} />}
                 {order.deliveredAt && <Row label="Delivered" value={formatDateTime(order.deliveredAt)} />}
               </Stack>
             </Section>

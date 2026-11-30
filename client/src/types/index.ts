@@ -113,8 +113,15 @@ export interface Order {
   shippingInfo: Omit<ShippingInfo, 'pinCode' | 'phoneNo'> & { pinCode: number; phoneNo: number };
   orderItems: OrderItem[];
   user: string | Pick<User, '_id' | 'name' | 'email'>;
-  paymentInfo: { id: string; status: string };
-  paidAt: string;
+  paymentInfo: {
+    /** Missing on orders from before Razorpay (their id starts with COD- or DEMO-CARD-). */
+    method?: PaymentMethod;
+    /** COD reference, the Razorpay order id until paid, then the Razorpay payment id. */
+    id: string;
+    status: PaymentStatus | (string & {});
+    razorpayOrderId?: string;
+  };
+  paidAt?: string;
   itemsPrice: number;
   taxPrice: number;
   shippingPrice: number;
@@ -124,4 +131,25 @@ export interface Order {
   createdAt: string;
 }
 
-export type PaymentMethod = 'cod' | 'card';
+export type PaymentMethod = 'cod' | 'razorpay';
+
+/** "Pending": cash on delivery, collected on delivery. "Awaiting payment": unpaid online order. */
+export type PaymentStatus = 'Pending' | 'Awaiting payment' | 'Paid';
+
+/** What the API returns for opening Razorpay Checkout. Amount is in paise. */
+export interface RazorpayCheckout {
+  keyId: string;
+  razorpayOrderId: string;
+  amount: number;
+  currency: string;
+}
+
+/** An order plus, for an unpaid online order, what Checkout needs to take the payment. */
+export interface OrderWithPayment {
+  order: Order;
+  payment?: RazorpayCheckout;
+}
+
+export interface PaymentConfig {
+  razorpay: { enabled: boolean };
+}

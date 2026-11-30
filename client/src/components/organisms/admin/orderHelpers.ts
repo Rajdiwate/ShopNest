@@ -18,7 +18,3 @@ export function orderCustomer(order: Order): { name: string; email: string } | n
 }
 
 export const itemCount = (order: Order) => order.orderItems.reduce((sum, item) => sum + item.quantity, 0);
-
-/** "Card (demo)" or "Cash on delivery", read from the payment id the client creates. */
-export const paymentMethodLabel = (order: Order) =>
-  order.paymentInfo.id.startsWith('DEMO-CARD') ? 'Card (demo)' : 'Cash on delivery';

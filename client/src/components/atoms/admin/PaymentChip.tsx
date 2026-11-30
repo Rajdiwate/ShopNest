@@ -1,7 +1,13 @@
-import Chip from '@mui/material/Chip';
+import Chip, { type ChipProps } from '@mui/material/Chip';
 
-/** The payment status the order stores ("Paid", "Pending", …). */
+const COLORS: Record<string, ChipProps['color']> = {
+  paid: 'success',
+  succeeded: 'success',
+  'awaiting payment': 'warning',
+};
+
+/** The payment status the order stores: "Paid", "Pending" (cash on delivery) or "Awaiting payment". */
 export function PaymentChip({ status }: { status: string }) {
-  const paid = /^(paid|succeeded)$/i.test(status);
-  return <Chip label={status || 'Unknown'} size="small" color={paid ? 'success' : 'default'} variant={paid ? 'outlined' : 'filled'} />;
+  const color = COLORS[status.toLowerCase()] ?? 'default';
+  return <Chip label={status || 'Unknown'} size="small" color={color} variant={color === 'success' ? 'outlined' : 'filled'} />;
 }

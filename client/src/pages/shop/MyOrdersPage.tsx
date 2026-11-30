@@ -13,7 +13,9 @@ import ReceiptLongOutlinedIcon from '@mui/icons-material/ReceiptLongOutlined';
 import { Link as RouterLink } from 'react-router';
 import { PageTitle } from '../../components/atoms/PageTitle';
 import { Price } from '../../components/atoms/Price';
+import Chip from '@mui/material/Chip';
 import { StatusChip } from '../../components/atoms/StatusChip';
+import { isAwaitingPayment } from '../../lib/payments';
 import { EmptyState } from '../../components/molecules/EmptyState';
 import { useGetMyOrdersQuery } from '../../services/ordersApi';
 import { formatDate, shortId } from '../../lib/format';
@@ -65,9 +67,10 @@ export default function MyOrdersPage() {
                         ))}
                       </AvatarGroup>
                       <Stack sx={{ flex: 1, minWidth: 0 }} spacing={0.5}>
-                        <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
+                        <Stack direction="row" spacing={1} useFlexGap sx={{ alignItems: 'center', flexWrap: 'wrap' }}>
                           <Typography sx={{ fontWeight: 600 }}>{shortId(order._id)}</Typography>
                           <StatusChip status={order.orderStatus} />
+                          {isAwaitingPayment(order) && <Chip label="Payment pending" size="small" color="warning" />}
                         </Stack>
                         <Typography variant="body2" color="textSecondary" noWrap>
                           {formatDate(order.createdAt)} · {count} {count === 1 ? 'item' : 'items'} · {order.orderItems.map((i) => i.name).join(', ')}

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import Alert from '@mui/material/Alert';
 import Button from '@mui/material/Button';
 import Stack from '@mui/material/Stack';
 import Step from '@mui/material/Step';
@@ -8,6 +9,7 @@ import Typography from '@mui/material/Typography';
 import { ConfirmDialog } from '../ConfirmDialog';
 import { ORDER_STATUSES } from '../../../lib/constants';
 import { formatDateTime } from '../../../lib/format';
+import { isAwaitingPayment } from '../../../lib/payments';
 import { nextStatuses, normalizeStatus } from '../../organisms/admin/orderHelpers';
 import type { Order, OrderStatus } from '../../../types';
 
@@ -18,6 +20,8 @@ export function OrderStatusControl({ order, saving, onChange }: Props) {
   const [pending, setPending] = useState<OrderStatus | null>(null);
   const current = normalizeStatus(order.orderStatus);
   const options = nextStatuses(order.orderStatus);
+  // The API refuses to ship an online order that hasn't been paid.
+  const unpaid = isAwaitingPayment(order);
 
   const confirm = async () => {
     if (!pending) return;
@@ -37,6 +41,7 @@ export function OrderStatusControl({ order, saving, onChange }: Props) {
           </Step>
         ))}
       </Stepper>
+      {unpaid && <Alert severity="warning">Waiting for the customer to pay online. The order can ship once it's paid.</Alert>}
       {options.length > 0 ? (
         <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1}>
           {options.map((status, index) => (
@@ -44,7 +49,7 @@ export function OrderStatusControl({ order, saving, onChange }: Props) {
               key={status}
               variant={index === 0 ? 'contained' : 'outlined'}
               onClick={() => setPending(status)}
-              disabled={saving}
+              disabled={saving || unpaid}
               fullWidth
             >
               Mark as {status.toLowerCase()}

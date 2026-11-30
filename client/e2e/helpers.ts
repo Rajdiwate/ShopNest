@@ -31,9 +31,13 @@ export async function newCustomer(page: Page) {
 }
 
 /** A product with at least `minStock` units, read straight from the API. */
-export async function findProduct(page: Page, { minStock = 3, category }: { minStock?: number; category?: string } = {}) {
+export async function findProduct(
+  page: Page,
+  { minStock = 3, category, maxPrice }: { minStock?: number; category?: string; maxPrice?: number } = {},
+) {
   const query = new URLSearchParams({ limit: '100', 'stock[gte]': String(minStock) });
   if (category) query.set('category', category);
+  if (maxPrice != null) query.set('price[lte]', String(maxPrice));
   const response = await page.request.get(`/api/product?${query}`);
   const { products } = (await response.json()) as { products: Product[] };
   const product = products[0];
@@ -46,4 +50,18 @@ export function expectedTotal(itemsPrice: number) {
   const shipping = itemsPrice >= 1000 ? 0 : 99;
   const tax = Math.round(itemsPrice * 0.18 * 100) / 100;
   return Math.round((itemsPrice + shipping + tax) * 100) / 100;
+}
+
+/** Puts `quantity` of a product in the cart and goes through the address step to the review page. */
+export async function goToConfirm(page: Page, product: Product, quantity = 1) {
+  const added = await page.request.post('/api/add-item', { data: { productId: product._id, quantity } });
+  expect(added.ok()).toBeTruthy();
+  await page.goto('/checkout/shipping');
+  await page.getByLabel('Street address').fill('12 MG Road');
+  await page.getByLabel('City').fill('Pune');
+  await page.getByLabel('State').fill('Maharashtra');
+  await page.getByLabel('PIN code').fill('411001');
+  await page.getByLabel('Mobile number').fill('9876543210');
+  await page.getByRole('button', { name: 'Continue to review' }).click();
+  await expect(page).toHaveURL(/\/checkout\/confirm/);
 }

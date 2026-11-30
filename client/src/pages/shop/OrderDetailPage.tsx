@@ -1,4 +1,5 @@
 import Alert from '@mui/material/Alert';
+import AlertTitle from '@mui/material/AlertTitle';
 import Button from '@mui/material/Button';
 import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
@@ -17,14 +18,20 @@ import { EmptyState } from '../../components/molecules/EmptyState';
 import { AddressCard } from '../../components/molecules/shop/AddressCard';
 import { OrderSummaryCard } from '../../components/molecules/OrderSummaryCard';
 import { OrderItemsList } from '../../components/organisms/shop/OrderItemsList';
-import { useGetOrderQuery } from '../../services/ordersApi';
-import { formatDateTime, shortId } from '../../lib/format';
+import { useGetOrderQuery, useStartPaymentMutation } from '../../services/ordersApi';
+import { useNotify } from '../../hooks/useNotify';
+import { useOnlinePayment } from '../../hooks/useOnlinePayment';
+import { formatDateTime, formatPrice, shortId } from '../../lib/format';
 import { getErrorMessage, isStatus } from '../../lib/errors';
 import { ORDER_STATUSES } from '../../lib/constants';
+import { isAwaitingPayment, paymentMethodLabel, paymentStatusLabel } from '../../lib/payments';
 
 export default function OrderDetailPage() {
   const { id = '' } = useParams();
+  const notify = useNotify();
   const { data: order, isLoading, error, refetch } = useGetOrderQuery(id);
+  const [startPayment, { isLoading: starting }] = useStartPaymentMutation();
+  const { pay, busy: paying } = useOnlinePayment();
 
   if (isLoading) {
     return (
@@ -60,6 +67,16 @@ export default function OrderDetailPage() {
   const step = ORDER_STATUSES.findIndex((s) => s.toLowerCase() === order.orderStatus.toLowerCase());
   const delivered = step === ORDER_STATUSES.length - 1;
 
+  const payNow = async () => {
+    try {
+      const { order: latest, payment } = await startPayment(order._id).unwrap();
+      if (!payment) return notify('This order is already paid');
+      if ((await pay(latest, payment)) === 'paid') notify('Payment received. Thank you!');
+    } catch (e) {
+      notify(getErrorMessage(e), 'error');
+    }
+  };
+
   return (
     <>
       <Button component={RouterLink} to="/orders" startIcon={<ArrowBackRoundedIcon />} color="inherit" sx={{ mb: 2 }}>
@@ -75,6 +92,21 @@ export default function OrderDetailPage() {
         Placed {formatDateTime(order.createdAt)}
         {order.deliveredAt ? ` · Delivered ${formatDateTime(order.deliveredAt)}` : ''}
       </Typography>
+
+      {isAwaitingPayment(order) && (
+        <Alert
+          severity="warning"
+          sx={{ mb: 3, alignItems: 'center' }}
+          action={
+            <Button variant="contained" onClick={payNow} loading={starting || paying} sx={{ whiteSpace: 'nowrap' }}>
+              Pay {formatPrice(order.totalPrice)}
+            </Button>
+          }
+        >
+          <AlertTitle sx={{ mb: 0 }}>Payment pending</AlertTitle>
+          This order ships once it's paid.
+        </Alert>
+      )}
 
       <Card sx={{ mb: 3 }}>
         <CardContent sx={{ py: 3 }}>
@@ -96,7 +128,7 @@ export default function OrderDetailPage() {
           <Stack spacing={3}>
             <OrderSummaryCard prices={order} title="Payment summary">
               <Typography variant="body2" color="textSecondary">
-                {order.paymentInfo.id.startsWith('COD') ? 'Cash on delivery' : 'Card (demo)'} · {order.paymentInfo.status}
+                {paymentMethodLabel(order)} · {paymentStatusLabel(order)}
               </Typography>
             </OrderSummaryCard>
             <AddressCard info={order.shippingInfo} />
