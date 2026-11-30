@@ -35,7 +35,7 @@ const orderSchema = new mongoose.Schema({
             name: { type: String, required: true },
             quantity: { type: Number, required: true },
             price: { type: Number, required: true },
-            image: { type: String, required: true },
+            image: { type: String, default: "" },
             product: { type: mongoose.Schema.ObjectId, ref: "Product", required: true },
         }
     ],
@@ -84,7 +84,7 @@ const orderSchema = new mongoose.Schema({
         default : "processing"
     },
     deliveredAt : Date,
-    createdAt : {type : Date , default : Date.now()}
+    createdAt : {type : Date , default : Date.now}
 
 })
 
