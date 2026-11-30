@@ -1,10 +1,11 @@
 import { Router } from "express";
-import { getAllProducts, createProduct, updateProduct, deleteProduct, getProductDetails , createReview, getProductReviews, deleteReview } from "../controller/productController.js";
+import { getAllProducts, getCategories, createProduct, updateProduct, deleteProduct, getProductDetails , createReview, getProductReviews, deleteReview } from "../controller/productController.js";
 import { verifyJWT, authorizeRoles } from "../middleware/auth.middleware.js";
 
 const router = Router()
 
 router.route('/product').get(getAllProducts)
+router.route('/categories').get(getCategories)
 
 router
     .route('/admin/product/new')

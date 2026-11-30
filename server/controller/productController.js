@@ -7,7 +7,6 @@ import { ApiFeatures } from "../utils/apiFeatures.js"
 // Create Products --- ADMIN ROUTE
 const createProduct = async (req, res, next) => {
     try {
-        console.log("creating product")
         req.body.user = req.user._id
         const product = await Product.create(req.body)
         return res.status(201).json({
@@ -20,22 +19,43 @@ const createProduct = async (req, res, next) => {
 }
 
 // Get All Products
+const SORTS = {
+    newest: { createdAt: -1 },
+    price_asc: { price: 1 },
+    price_desc: { price: -1 },
+    rating: { ratings: -1, numOfReviews: -1 },
+}
+
 const getAllProducts = async (req, res, next) => {
     try {
-        const resultsPerPage = 12;
+        const resultsPerPage = Math.min(Math.max(Number(req.query.limit) || 12, 1), 100);
         const productCount = await Product.countDocuments();
         const apiFeature = new ApiFeatures(Product.find(), req.query) //to search/filter a specific keyword
             .search()
             .filter()
-            .pagination(resultsPerPage)
-        const products = await apiFeature.query;
+        // Count what matches the search and filters, so the client can page through it.
+        const filteredProductsCount = await apiFeature.query.clone().countDocuments();
+        apiFeature.pagination(resultsPerPage)
+        const products = await apiFeature.query.sort(SORTS[req.query.sort] || SORTS.newest).select("-reviews");
         return res.status(200).json({
             success: true,
             products,
-            productCount
+            productCount,
+            filteredProductsCount,
+            resultsPerPage
         })
     } catch (error) {
         return next(new ApiError(error.message, 400))
+    }
+}
+
+// Get the distinct product categories
+const getCategories = async (req, res, next) => {
+    try {
+        const categories = (await Product.distinct("category")).sort()
+        return res.status(200).json({ success: true, categories })
+    } catch (error) {
+        return next(new ApiError(error.message, 500))
     }
 }
 
@@ -95,6 +115,10 @@ const deleteProduct = async (req, res, next) => {
 const createReview = async (req, res, next) => {
     try {
         const { productId, ratings, comment } = req.body
+        const rating = Number(ratings)
+        if (!productId || !comment?.trim() || !(rating >= 1 && rating <= 5)) {
+            return next(new ApiError("A rating from 1 to 5 and a comment are required", 400))
+        }
 
         const review = {
             user: req.user._id,
@@ -105,7 +129,7 @@ const createReview = async (req, res, next) => {
 
         const product = await Product.findById(productId)
         if (!product) {
-            return next(new ApiError("No product exists", 401))
+            return next(new ApiError("No product exists", 404))
         }
 
         //check if review is done already by this user
@@ -166,9 +190,17 @@ const deleteReview = async(req,res,next)=>{
             return next(new ApiError("No such product exists" , 404))
         }
 
+        const review = product.reviews.find(rev => rev._id.toString() === String(req.query.id));
+        if(!review){
+            return next(new ApiError("No such review exists" , 404))
+        }
+        // Only an admin or the review's author may delete it.
+        if(req.user.role !== "admin" && review.user.toString() !== req.user._id.toString()){
+            return next(new ApiError("You may only delete your own review" , 403))
+        }
+
         //filter reviews that we dont want to delete
-        const reviews = product.reviews.filter(rev=>rev._id.toString() !== req.query.id.toString());
-        console.log(reviews);
+        const reviews = product.reviews.filter(rev=>rev._id.toString() !== String(req.query.id));
         
         //calculate new ratings
         let sum = 0;
@@ -191,4 +223,4 @@ const deleteReview = async(req,res,next)=>{
     }
 }
 
-export { getAllProducts, createProduct, updateProduct, deleteProduct, getProductDetails, createReview , getProductReviews  ,deleteReview}
+export { getAllProducts, getCategories, createProduct, updateProduct, deleteProduct, getProductDetails, createReview , getProductReviews  ,deleteReview}

@@ -35,7 +35,7 @@ class ApiFeatures {
         const queryCopy = { ...this.queryStr }
 
         //Removing some feilds for category
-        const removeFeilds = ["keyword", "page", "limit"] // these feilds are not required while filtering category 
+        const removeFeilds = ["keyword", "page", "limit", "sort"] // these feilds are not required while filtering category 
 
         removeFeilds.forEach(key => delete queryCopy[key]) // removing all the "removeFeilds" feilds from queryCopy
 
