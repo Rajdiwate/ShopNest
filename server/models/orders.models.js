@@ -45,19 +45,14 @@ const orderSchema = new mongoose.Schema({
         required: true
     },
     paymentInfo: {
-        id: {
-            type: String,
-            required: true
-        },
-        status: {
-            type: String,
-            required: true
-        }
+        // "cod" or "razorpay". Orders from before Razorpay have no method.
+        method: { type: String, enum: ["cod", "razorpay"] },
+        // The COD reference, or the Razorpay order id until paid, then the Razorpay payment id.
+        id: { type: String, required: true },
+        status: { type: String, required: true },
+        razorpayOrderId: String,
     },
-    paidAt: {
-        type: Date,
-        required: true
-    },
+    paidAt: Date,
     itemsPrice: {
         type: Number,
         default: 0,
@@ -88,5 +83,19 @@ const orderSchema = new mongoose.Schema({
 
 })
 
+
+// "Pending": cash on delivery, collected when delivered. "Awaiting payment": an online order not
+// paid yet; it can't ship. "Paid": money received.
+export const PAYMENT_STATUS = { PENDING: "Pending", AWAITING: "Awaiting payment", PAID: "Paid" }
+
+orderSchema.methods.isAwaitingPayment = function () {
+    return this.paymentInfo?.status === PAYMENT_STATUS.AWAITING
+}
+
+orderSchema.methods.markPaid = function (paymentId) {
+    if (paymentId) this.paymentInfo.id = paymentId
+    this.paymentInfo.status = PAYMENT_STATUS.PAID
+    this.paidAt = Date.now()
+}
 
 export const Order = mongoose.model("Order", orderSchema)
