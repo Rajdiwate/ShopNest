@@ -118,3 +118,6 @@ dist
 .pnp.*
 
 # End of https://mrkandreev.name/snippets/gitignore-generator/#Node
+# Uploads stored locally when Cloudinary is not configured
+server/media/*
+!server/media/.gitkeep

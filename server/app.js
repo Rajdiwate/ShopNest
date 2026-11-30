@@ -3,6 +3,7 @@ import cors from 'cors'
 import cookieParser from 'cookie-parser'
 import dotenv from 'dotenv'
 import errorMiddleware from './middleware/error.js'
+import { mediaDir } from './middleware/multer.middleware.js'
 
 export const app = express();
 
@@ -16,6 +17,9 @@ app.use(cors({
 app.use(express.json({limit : '30mb' , extended : true})) // works same as body parser
 app.use(express.urlencoded({limit: '30mb' , extended: true}))
 app.use(cookieParser())
+
+// Uploaded files when Cloudinary is not configured (local development)
+app.use('/media', express.static(mediaDir))
 
 
 //Routing
