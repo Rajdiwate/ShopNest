@@ -90,5 +90,7 @@ test('an admin sees every user', async ({ page }) => {
   await signIn(page, ADMIN, '/admin');
   await page.goto('/admin/users');
   await expect(page.getByRole('heading', { name: 'Users' })).toBeVisible();
+  // The list pages at 10 newest-first, and test runs keep adding customers: search instead.
+  await page.getByPlaceholder('Search by name or email').fill('user@example.com');
   await expect(page.getByRole('cell', { name: 'user@example.com', exact: true })).toBeVisible();
 });
