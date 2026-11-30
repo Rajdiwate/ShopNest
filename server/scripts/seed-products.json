@@ -1,0 +1,1066 @@
+[
+ {
+  "name": "iPhone 5s",
+  "description": "The iPhone 5s is a classic smartphone known for its compact design and advanced features during its release. While it's an older model, it still provides a reliable user experience.",
+  "price": 16999,
+  "category": "Smartphones",
+  "stock": 0,
+  "images": [
+   {
+    "public_id": "seed:0",
+    "url": "https://cdn.dummyjson.com/product-images/smartphones/iphone-5s/1.webp"
+   },
+   {
+    "public_id": "seed:1",
+    "url": "https://cdn.dummyjson.com/product-images/smartphones/iphone-5s/2.webp"
+   },
+   {
+    "public_id": "seed:2",
+    "url": "https://cdn.dummyjson.com/product-images/smartphones/iphone-5s/3.webp"
+   }
+  ],
+  "rating": 3
+ },
+ {
+  "name": "iPhone 6",
+  "description": "The iPhone 6 is a stylish and capable smartphone with a larger display and improved performance. It introduced new features and design elements, making it a popular choice in its time.",
+  "price": 25499,
+  "category": "Smartphones",
+  "stock": 60,
+  "images": [
+   {
+    "public_id": "seed:0",
+    "url": "https://cdn.dummyjson.com/product-images/smartphones/iphone-6/1.webp"
+   },
+   {
+    "public_id": "seed:1",
+    "url": "https://cdn.dummyjson.com/product-images/smartphones/iphone-6/2.webp"
+   },
+   {
+    "public_id": "seed:2",
+    "url": "https://cdn.dummyjson.com/product-images/smartphones/iphone-6/3.webp"
+   }
+  ],
+  "rating": 3
+ },
+ {
+  "name": "iPhone 13 Pro",
+  "description": "The iPhone 13 Pro is a cutting-edge smartphone with a powerful camera system, high-performance chip, and stunning display. It offers advanced features for users who demand top-notch technology.",
+  "price": 93499,
+  "category": "Smartphones",
+  "stock": 56,
+  "images": [
+   {
+    "public_id": "seed:0",
+    "url": "https://cdn.dummyjson.com/product-images/smartphones/iphone-13-pro/1.webp"
+   },
+   {
+    "public_id": "seed:1",
+    "url": "https://cdn.dummyjson.com/product-images/smartphones/iphone-13-pro/2.webp"
+   },
+   {
+    "public_id": "seed:2",
+    "url": "https://cdn.dummyjson.com/product-images/smartphones/iphone-13-pro/3.webp"
+   }
+  ],
+  "rating": 4
+ },
+ {
+  "name": "iPhone X",
+  "description": "The iPhone X is a flagship smartphone featuring a bezel-less OLED display, facial recognition technology (Face ID), and impressive performance. It represents a milestone in iPhone design and innovation.",
+  "price": 76499,
+  "category": "Smartphones",
+  "stock": 37,
+  "images": [
+   {
+    "public_id": "seed:0",
+    "url": "https://cdn.dummyjson.com/product-images/smartphones/iphone-x/1.webp"
+   },
+   {
+    "public_id": "seed:1",
+    "url": "https://cdn.dummyjson.com/product-images/smartphones/iphone-x/2.webp"
+   },
+   {
+    "public_id": "seed:2",
+    "url": "https://cdn.dummyjson.com/product-images/smartphones/iphone-x/3.webp"
+   }
+  ],
+  "rating": 3
+ },
+ {
+  "name": "Oppo A57",
+  "description": "The Oppo A57 is a mid-range smartphone known for its sleek design and capable features. It offers a balance of performance and affordability, making it a popular choice.",
+  "price": 21199,
+  "category": "Smartphones",
+  "stock": 19,
+  "images": [
+   {
+    "public_id": "seed:0",
+    "url": "https://cdn.dummyjson.com/product-images/smartphones/oppo-a57/1.webp"
+   },
+   {
+    "public_id": "seed:1",
+    "url": "https://cdn.dummyjson.com/product-images/smartphones/oppo-a57/2.webp"
+   },
+   {
+    "public_id": "seed:2",
+    "url": "https://cdn.dummyjson.com/product-images/smartphones/oppo-a57/3.webp"
+   }
+  ],
+  "rating": 4
+ },
+ {
+  "name": "Apple MacBook Pro 14 Inch Space Grey",
+  "description": "The MacBook Pro 14 Inch in Space Grey is a powerful and sleek laptop, featuring Apple's M1 Pro chip for exceptional performance and a stunning Retina display.",
+  "price": 169999,
+  "category": "Laptops",
+  "stock": 24,
+  "images": [
+   {
+    "public_id": "seed:0",
+    "url": "https://cdn.dummyjson.com/product-images/laptops/apple-macbook-pro-14-inch-space-grey/1.webp"
+   },
+   {
+    "public_id": "seed:1",
+    "url": "https://cdn.dummyjson.com/product-images/laptops/apple-macbook-pro-14-inch-space-grey/2.webp"
+   },
+   {
+    "public_id": "seed:2",
+    "url": "https://cdn.dummyjson.com/product-images/laptops/apple-macbook-pro-14-inch-space-grey/3.webp"
+   }
+  ],
+  "rating": 4
+ },
+ {
+  "name": "Asus Zenbook Pro Dual Screen Laptop",
+  "description": "The Asus Zenbook Pro Dual Screen Laptop is a high-performance device with dual screens, providing productivity and versatility for creative professionals.",
+  "price": 152999,
+  "category": "Laptops",
+  "stock": 45,
+  "images": [
+   {
+    "public_id": "seed:0",
+    "url": "https://cdn.dummyjson.com/product-images/laptops/asus-zenbook-pro-dual-screen-laptop/1.webp"
+   },
+   {
+    "public_id": "seed:1",
+    "url": "https://cdn.dummyjson.com/product-images/laptops/asus-zenbook-pro-dual-screen-laptop/2.webp"
+   },
+   {
+    "public_id": "seed:2",
+    "url": "https://cdn.dummyjson.com/product-images/laptops/asus-zenbook-pro-dual-screen-laptop/3.webp"
+   }
+  ],
+  "rating": 4
+ },
+ {
+  "name": "Huawei Matebook X Pro",
+  "description": "The Huawei Matebook X Pro is a slim and stylish laptop with a high-resolution touchscreen display, offering a premium experience for users on the go.",
+  "price": 118999,
+  "category": "Laptops",
+  "stock": 75,
+  "images": [
+   {
+    "public_id": "seed:0",
+    "url": "https://cdn.dummyjson.com/product-images/laptops/huawei-matebook-x-pro/1.webp"
+   },
+   {
+    "public_id": "seed:1",
+    "url": "https://cdn.dummyjson.com/product-images/laptops/huawei-matebook-x-pro/2.webp"
+   },
+   {
+    "public_id": "seed:2",
+    "url": "https://cdn.dummyjson.com/product-images/laptops/huawei-matebook-x-pro/3.webp"
+   }
+  ],
+  "rating": 5
+ },
+ {
+  "name": "Lenovo Yoga 920",
+  "description": "The Lenovo Yoga 920 is a 2-in-1 convertible laptop with a flexible hinge, allowing you to use it as a laptop or tablet, offering versatility and portability.",
+  "price": 93499,
+  "category": "Laptops",
+  "stock": 40,
+  "images": [
+   {
+    "public_id": "seed:0",
+    "url": "https://cdn.dummyjson.com/product-images/laptops/lenovo-yoga-920/1.webp"
+   },
+   {
+    "public_id": "seed:1",
+    "url": "https://cdn.dummyjson.com/product-images/laptops/lenovo-yoga-920/2.webp"
+   },
+   {
+    "public_id": "seed:2",
+    "url": "https://cdn.dummyjson.com/product-images/laptops/lenovo-yoga-920/3.webp"
+   }
+  ],
+  "rating": 3
+ },
+ {
+  "name": "New DELL XPS 13 9300 Laptop",
+  "description": "The New DELL XPS 13 9300 Laptop is a compact and powerful device, featuring a virtually borderless InfinityEdge display and high-end performance for various tasks.",
+  "price": 127499,
+  "category": "Laptops",
+  "stock": 74,
+  "images": [
+   {
+    "public_id": "seed:0",
+    "url": "https://cdn.dummyjson.com/product-images/laptops/new-dell-xps-13-9300-laptop/1.webp"
+   },
+   {
+    "public_id": "seed:1",
+    "url": "https://cdn.dummyjson.com/product-images/laptops/new-dell-xps-13-9300-laptop/2.webp"
+   },
+   {
+    "public_id": "seed:2",
+    "url": "https://cdn.dummyjson.com/product-images/laptops/new-dell-xps-13-9300-laptop/3.webp"
+   }
+  ],
+  "rating": 3
+ },
+ {
+  "name": "iPad Mini 2021 Starlight",
+  "description": "The iPad Mini 2021 in Starlight is a compact and powerful tablet from Apple. Featuring a stunning Retina display, powerful A-series chip, and a sleek design, it offers a premium tablet experience.",
+  "price": 42499,
+  "category": "Tablets",
+  "stock": 47,
+  "images": [
+   {
+    "public_id": "seed:0",
+    "url": "https://cdn.dummyjson.com/product-images/tablets/ipad-mini-2021-starlight/1.webp"
+   },
+   {
+    "public_id": "seed:1",
+    "url": "https://cdn.dummyjson.com/product-images/tablets/ipad-mini-2021-starlight/2.webp"
+   },
+   {
+    "public_id": "seed:2",
+    "url": "https://cdn.dummyjson.com/product-images/tablets/ipad-mini-2021-starlight/3.webp"
+   },
+   {
+    "public_id": "seed:3",
+    "url": "https://cdn.dummyjson.com/product-images/tablets/ipad-mini-2021-starlight/4.webp"
+   }
+  ],
+  "rating": 3
+ },
+ {
+  "name": "Samsung Galaxy Tab S8 Plus Grey",
+  "description": "The Samsung Galaxy Tab S8 Plus in Grey is a high-performance Android tablet by Samsung. With a large AMOLED display, powerful processor, and S Pen support, it's ideal for productivity and entertainment.",
+  "price": 50999,
+  "category": "Tablets",
+  "stock": 0,
+  "images": [
+   {
+    "public_id": "seed:0",
+    "url": "https://cdn.dummyjson.com/product-images/tablets/samsung-galaxy-tab-s8-plus-grey/1.webp"
+   },
+   {
+    "public_id": "seed:1",
+    "url": "https://cdn.dummyjson.com/product-images/tablets/samsung-galaxy-tab-s8-plus-grey/2.webp"
+   },
+   {
+    "public_id": "seed:2",
+    "url": "https://cdn.dummyjson.com/product-images/tablets/samsung-galaxy-tab-s8-plus-grey/3.webp"
+   },
+   {
+    "public_id": "seed:3",
+    "url": "https://cdn.dummyjson.com/product-images/tablets/samsung-galaxy-tab-s8-plus-grey/4.webp"
+   }
+  ],
+  "rating": 5
+ },
+ {
+  "name": "Samsung Galaxy Tab White",
+  "description": "The Samsung Galaxy Tab in White is a sleek and versatile Android tablet. With a vibrant display, long-lasting battery, and a range of features, it offers a great user experience for various tasks.",
+  "price": 29699,
+  "category": "Tablets",
+  "stock": 92,
+  "images": [
+   {
+    "public_id": "seed:0",
+    "url": "https://cdn.dummyjson.com/product-images/tablets/samsung-galaxy-tab-white/1.webp"
+   },
+   {
+    "public_id": "seed:1",
+    "url": "https://cdn.dummyjson.com/product-images/tablets/samsung-galaxy-tab-white/2.webp"
+   },
+   {
+    "public_id": "seed:2",
+    "url": "https://cdn.dummyjson.com/product-images/tablets/samsung-galaxy-tab-white/3.webp"
+   },
+   {
+    "public_id": "seed:3",
+    "url": "https://cdn.dummyjson.com/product-images/tablets/samsung-galaxy-tab-white/4.webp"
+   }
+  ],
+  "rating": 4
+ },
+ {
+  "name": "Amazon Echo Plus",
+  "description": "The Amazon Echo Plus is a smart speaker with built-in Alexa voice control. It features premium sound quality and serves as a hub for controlling smart home devices.",
+  "price": 8499,
+  "category": "Accessories",
+  "stock": 61,
+  "images": [
+   {
+    "public_id": "seed:0",
+    "url": "https://cdn.dummyjson.com/product-images/mobile-accessories/amazon-echo-plus/1.webp"
+   },
+   {
+    "public_id": "seed:1",
+    "url": "https://cdn.dummyjson.com/product-images/mobile-accessories/amazon-echo-plus/2.webp"
+   }
+  ],
+  "rating": 5
+ },
+ {
+  "name": "Apple Airpods",
+  "description": "The Apple Airpods offer a seamless wireless audio experience. With easy pairing, high-quality sound, and Siri integration, they are perfect for on-the-go listening.",
+  "price": 10999,
+  "category": "Accessories",
+  "stock": 67,
+  "images": [
+   {
+    "public_id": "seed:0",
+    "url": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods/1.webp"
+   },
+   {
+    "public_id": "seed:1",
+    "url": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods/2.webp"
+   },
+   {
+    "public_id": "seed:2",
+    "url": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods/3.webp"
+   }
+  ],
+  "rating": 4
+ },
+ {
+  "name": "Apple AirPods Max Silver",
+  "description": "The Apple AirPods Max in Silver are premium over-ear headphones with high-fidelity audio, adaptive EQ, and active noise cancellation. Experience immersive sound in style.",
+  "price": 46699,
+  "category": "Accessories",
+  "stock": 59,
+  "images": [
+   {
+    "public_id": "seed:0",
+    "url": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods-max-silver/1.webp"
+   }
+  ],
+  "rating": 3
+ },
+ {
+  "name": "Apple Airpower Wireless Charger",
+  "description": "The Apple AirPower Wireless Charger provides a convenient way to charge your compatible Apple devices wirelessly. Simply place your devices on the charging mat for effortless charging.",
+  "price": 6799,
+  "category": "Accessories",
+  "stock": 1,
+  "images": [
+   {
+    "public_id": "seed:0",
+    "url": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpower-wireless-charger/1.webp"
+   }
+  ],
+  "rating": 4
+ },
+ {
+  "name": "Brown Leather Belt Watch",
+  "description": "The Brown Leather Belt Watch is a stylish timepiece with a classic design. Featuring a genuine leather strap and a sleek dial, it adds a touch of sophistication to your look.",
+  "price": 7599,
+  "category": "Watches",
+  "stock": 32,
+  "images": [
+   {
+    "public_id": "seed:0",
+    "url": "https://cdn.dummyjson.com/product-images/mens-watches/brown-leather-belt-watch/1.webp"
+   },
+   {
+    "public_id": "seed:1",
+    "url": "https://cdn.dummyjson.com/product-images/mens-watches/brown-leather-belt-watch/2.webp"
+   },
+   {
+    "public_id": "seed:2",
+    "url": "https://cdn.dummyjson.com/product-images/mens-watches/brown-leather-belt-watch/3.webp"
+   }
+  ],
+  "rating": 4
+ },
+ {
+  "name": "Longines Master Collection",
+  "description": "The Longines Master Collection is an elegant and refined watch known for its precision and craftsmanship. With a timeless design, it's a symbol of luxury and sophistication.",
+  "price": 127499,
+  "category": "Watches",
+  "stock": 100,
+  "images": [
+   {
+    "public_id": "seed:0",
+    "url": "https://cdn.dummyjson.com/product-images/mens-watches/longines-master-collection/1.webp"
+   },
+   {
+    "public_id": "seed:1",
+    "url": "https://cdn.dummyjson.com/product-images/mens-watches/longines-master-collection/2.webp"
+   },
+   {
+    "public_id": "seed:2",
+    "url": "https://cdn.dummyjson.com/product-images/mens-watches/longines-master-collection/3.webp"
+   }
+  ],
+  "rating": 4
+ },
+ {
+  "name": "Rolex Cellini Date Black Dial",
+  "description": "The Rolex Cellini Date with Black Dial is a classic and prestigious watch. With a black dial and date complication, it exudes sophistication and is a symbol of Rolex's heritage.",
+  "price": 764999,
+  "category": "Watches",
+  "stock": 40,
+  "images": [
+   {
+    "public_id": "seed:0",
+    "url": "https://cdn.dummyjson.com/product-images/mens-watches/rolex-cellini-date-black-dial/1.webp"
+   },
+   {
+    "public_id": "seed:1",
+    "url": "https://cdn.dummyjson.com/product-images/mens-watches/rolex-cellini-date-black-dial/2.webp"
+   },
+   {
+    "public_id": "seed:2",
+    "url": "https://cdn.dummyjson.com/product-images/mens-watches/rolex-cellini-date-black-dial/3.webp"
+   }
+  ],
+  "rating": 5
+ },
+ {
+  "name": "IWC Ingenieur Automatic Steel",
+  "description": "The IWC Ingenieur Automatic Steel watch is a durable and sophisticated timepiece. With a stainless steel case and automatic movement, it combines precision and style for watch enthusiasts.",
+  "price": 424999,
+  "category": "Watches",
+  "stock": 90,
+  "images": [
+   {
+    "public_id": "seed:0",
+    "url": "https://cdn.dummyjson.com/product-images/womens-watches/iwc-ingenieur-automatic-steel/1.webp"
+   },
+   {
+    "public_id": "seed:1",
+    "url": "https://cdn.dummyjson.com/product-images/womens-watches/iwc-ingenieur-automatic-steel/2.webp"
+   },
+   {
+    "public_id": "seed:2",
+    "url": "https://cdn.dummyjson.com/product-images/womens-watches/iwc-ingenieur-automatic-steel/3.webp"
+   }
+  ],
+  "rating": 3
+ },
+ {
+  "name": "Rolex Cellini Moonphase",
+  "description": "The Rolex Cellini Moonphase watch is a masterpiece of horology. Featuring a moon phase complication, it showcases the craftsmanship and elegance that Rolex is renowned for.",
+  "price": 1359999,
+  "category": "Watches",
+  "stock": 52,
+  "images": [
+   {
+    "public_id": "seed:0",
+    "url": "https://cdn.dummyjson.com/product-images/womens-watches/rolex-cellini-moonphase/1.webp"
+   },
+   {
+    "public_id": "seed:1",
+    "url": "https://cdn.dummyjson.com/product-images/womens-watches/rolex-cellini-moonphase/2.webp"
+   },
+   {
+    "public_id": "seed:2",
+    "url": "https://cdn.dummyjson.com/product-images/womens-watches/rolex-cellini-moonphase/3.webp"
+   }
+  ],
+  "rating": 4
+ },
+ {
+  "name": "Blue & Black Check Shirt",
+  "description": "The Blue & Black Check Shirt is a stylish and comfortable men's shirt featuring a classic check pattern. Made from high-quality fabric, it's suitable for both casual and semi-formal occasions.",
+  "price": 2499,
+  "category": "Fashion",
+  "stock": 0,
+  "images": [
+   {
+    "public_id": "seed:0",
+    "url": "https://cdn.dummyjson.com/product-images/mens-shirts/blue-&-black-check-shirt/1.webp"
+   },
+   {
+    "public_id": "seed:1",
+    "url": "https://cdn.dummyjson.com/product-images/mens-shirts/blue-&-black-check-shirt/2.webp"
+   },
+   {
+    "public_id": "seed:2",
+    "url": "https://cdn.dummyjson.com/product-images/mens-shirts/blue-&-black-check-shirt/3.webp"
+   },
+   {
+    "public_id": "seed:3",
+    "url": "https://cdn.dummyjson.com/product-images/mens-shirts/blue-&-black-check-shirt/4.webp"
+   }
+  ],
+  "rating": 4
+ },
+ {
+  "name": "Gigabyte Aorus Men Tshirt",
+  "description": "The Gigabyte Aorus Men Tshirt is a cool and casual shirt for gaming enthusiasts. With the Aorus logo and sleek design, it's perfect for expressing your gaming style.",
+  "price": 2099,
+  "category": "Fashion",
+  "stock": 90,
+  "images": [
+   {
+    "public_id": "seed:0",
+    "url": "https://cdn.dummyjson.com/product-images/mens-shirts/gigabyte-aorus-men-tshirt/1.webp"
+   },
+   {
+    "public_id": "seed:1",
+    "url": "https://cdn.dummyjson.com/product-images/mens-shirts/gigabyte-aorus-men-tshirt/2.webp"
+   },
+   {
+    "public_id": "seed:2",
+    "url": "https://cdn.dummyjson.com/product-images/mens-shirts/gigabyte-aorus-men-tshirt/3.webp"
+   },
+   {
+    "public_id": "seed:3",
+    "url": "https://cdn.dummyjson.com/product-images/mens-shirts/gigabyte-aorus-men-tshirt/4.webp"
+   }
+  ],
+  "rating": 3
+ },
+ {
+  "name": "Blue Frock",
+  "description": "The Blue Frock is a charming and stylish dress for various occasions. With a vibrant blue color and a comfortable design, it adds a touch of elegance to your wardrobe.",
+  "price": 2499,
+  "category": "Fashion",
+  "stock": 52,
+  "images": [
+   {
+    "public_id": "seed:0",
+    "url": "https://cdn.dummyjson.com/product-images/tops/blue-frock/1.webp"
+   },
+   {
+    "public_id": "seed:1",
+    "url": "https://cdn.dummyjson.com/product-images/tops/blue-frock/2.webp"
+   },
+   {
+    "public_id": "seed:2",
+    "url": "https://cdn.dummyjson.com/product-images/tops/blue-frock/3.webp"
+   },
+   {
+    "public_id": "seed:3",
+    "url": "https://cdn.dummyjson.com/product-images/tops/blue-frock/4.webp"
+   }
+  ],
+  "rating": 4
+ },
+ {
+  "name": "Girl Summer Dress",
+  "description": "The Girl Summer Dress is a cute and breezy dress designed for warm weather. With playful patterns and lightweight fabric, it's perfect for keeping cool and stylish during the summer.",
+  "price": 1699,
+  "category": "Fashion",
+  "stock": 43,
+  "images": [
+   {
+    "public_id": "seed:0",
+    "url": "https://cdn.dummyjson.com/product-images/tops/girl-summer-dress/1.webp"
+   },
+   {
+    "public_id": "seed:1",
+    "url": "https://cdn.dummyjson.com/product-images/tops/girl-summer-dress/2.webp"
+   },
+   {
+    "public_id": "seed:2",
+    "url": "https://cdn.dummyjson.com/product-images/tops/girl-summer-dress/3.webp"
+   },
+   {
+    "public_id": "seed:3",
+    "url": "https://cdn.dummyjson.com/product-images/tops/girl-summer-dress/4.webp"
+   }
+  ],
+  "rating": 5
+ },
+ {
+  "name": "Black Women's Gown",
+  "description": "The Black Women's Gown is an elegant and timeless evening gown. With a sleek black design, it's perfect for formal events and special occasions, exuding sophistication and style.",
+  "price": 10999,
+  "category": "Fashion",
+  "stock": 25,
+  "images": [
+   {
+    "public_id": "seed:0",
+    "url": "https://cdn.dummyjson.com/product-images/womens-dresses/black-women's-gown/1.webp"
+   },
+   {
+    "public_id": "seed:1",
+    "url": "https://cdn.dummyjson.com/product-images/womens-dresses/black-women's-gown/2.webp"
+   },
+   {
+    "public_id": "seed:2",
+    "url": "https://cdn.dummyjson.com/product-images/womens-dresses/black-women's-gown/3.webp"
+   },
+   {
+    "public_id": "seed:3",
+    "url": "https://cdn.dummyjson.com/product-images/womens-dresses/black-women's-gown/4.webp"
+   }
+  ],
+  "rating": 4
+ },
+ {
+  "name": "Corset Leather With Skirt",
+  "description": "The Corset Leather With Skirt is a bold and edgy ensemble that combines a stylish corset with a matching skirt. Ideal for fashion-forward individuals, it makes a statement at any event.",
+  "price": 7599,
+  "category": "Fashion",
+  "stock": 30,
+  "images": [
+   {
+    "public_id": "seed:0",
+    "url": "https://cdn.dummyjson.com/product-images/womens-dresses/corset-leather-with-skirt/1.webp"
+   },
+   {
+    "public_id": "seed:1",
+    "url": "https://cdn.dummyjson.com/product-images/womens-dresses/corset-leather-with-skirt/2.webp"
+   },
+   {
+    "public_id": "seed:2",
+    "url": "https://cdn.dummyjson.com/product-images/womens-dresses/corset-leather-with-skirt/3.webp"
+   },
+   {
+    "public_id": "seed:3",
+    "url": "https://cdn.dummyjson.com/product-images/womens-dresses/corset-leather-with-skirt/4.webp"
+   }
+  ],
+  "rating": 3
+ },
+ {
+  "name": "Nike Air Jordan 1 Red And Black",
+  "description": "The Nike Air Jordan 1 in Red and Black is an iconic basketball sneaker known for its stylish design and high-performance features, making it a favorite among sneaker enthusiasts and athletes.",
+  "price": 12699,
+  "category": "Footwear",
+  "stock": 7,
+  "images": [
+   {
+    "public_id": "seed:0",
+    "url": "https://cdn.dummyjson.com/product-images/mens-shoes/nike-air-jordan-1-red-and-black/1.webp"
+   },
+   {
+    "public_id": "seed:1",
+    "url": "https://cdn.dummyjson.com/product-images/mens-shoes/nike-air-jordan-1-red-and-black/2.webp"
+   },
+   {
+    "public_id": "seed:2",
+    "url": "https://cdn.dummyjson.com/product-images/mens-shoes/nike-air-jordan-1-red-and-black/3.webp"
+   },
+   {
+    "public_id": "seed:3",
+    "url": "https://cdn.dummyjson.com/product-images/mens-shoes/nike-air-jordan-1-red-and-black/4.webp"
+   }
+  ],
+  "rating": 5
+ },
+ {
+  "name": "Nike Baseball Cleats",
+  "description": "Nike Baseball Cleats are designed for maximum traction and performance on the baseball field. They provide stability and support for players during games and practices.",
+  "price": 6799,
+  "category": "Footwear",
+  "stock": 12,
+  "images": [
+   {
+    "public_id": "seed:0",
+    "url": "https://cdn.dummyjson.com/product-images/mens-shoes/nike-baseball-cleats/1.webp"
+   },
+   {
+    "public_id": "seed:1",
+    "url": "https://cdn.dummyjson.com/product-images/mens-shoes/nike-baseball-cleats/2.webp"
+   },
+   {
+    "public_id": "seed:2",
+    "url": "https://cdn.dummyjson.com/product-images/mens-shoes/nike-baseball-cleats/3.webp"
+   },
+   {
+    "public_id": "seed:3",
+    "url": "https://cdn.dummyjson.com/product-images/mens-shoes/nike-baseball-cleats/4.webp"
+   }
+  ],
+  "rating": 4
+ },
+ {
+  "name": "Black & Brown Slipper",
+  "description": "The Black & Brown Slipper is a comfortable and stylish choice for casual wear. Featuring a blend of black and brown colors, it adds a touch of sophistication to your relaxation.",
+  "price": 1699,
+  "category": "Footwear",
+  "stock": 3,
+  "images": [
+   {
+    "public_id": "seed:0",
+    "url": "https://cdn.dummyjson.com/product-images/womens-shoes/black-&-brown-slipper/1.webp"
+   },
+   {
+    "public_id": "seed:1",
+    "url": "https://cdn.dummyjson.com/product-images/womens-shoes/black-&-brown-slipper/2.webp"
+   },
+   {
+    "public_id": "seed:2",
+    "url": "https://cdn.dummyjson.com/product-images/womens-shoes/black-&-brown-slipper/3.webp"
+   },
+   {
+    "public_id": "seed:3",
+    "url": "https://cdn.dummyjson.com/product-images/womens-shoes/black-&-brown-slipper/4.webp"
+   }
+  ],
+  "rating": 3
+ },
+ {
+  "name": "Calvin Klein Heel Shoes",
+  "description": "Calvin Klein Heel Shoes are elegant and sophisticated, designed for formal occasions. With a classic design and high-quality materials, they complement your stylish ensemble.",
+  "price": 6799,
+  "category": "Footwear",
+  "stock": 93,
+  "images": [
+   {
+    "public_id": "seed:0",
+    "url": "https://cdn.dummyjson.com/product-images/womens-shoes/calvin-klein-heel-shoes/1.webp"
+   },
+   {
+    "public_id": "seed:1",
+    "url": "https://cdn.dummyjson.com/product-images/womens-shoes/calvin-klein-heel-shoes/2.webp"
+   },
+   {
+    "public_id": "seed:2",
+    "url": "https://cdn.dummyjson.com/product-images/womens-shoes/calvin-klein-heel-shoes/3.webp"
+   },
+   {
+    "public_id": "seed:3",
+    "url": "https://cdn.dummyjson.com/product-images/womens-shoes/calvin-klein-heel-shoes/4.webp"
+   }
+  ],
+  "rating": 5
+ },
+ {
+  "name": "Essence Mascara Lash Princess",
+  "description": "The Essence Mascara Lash Princess is a popular mascara known for its volumizing and lengthening effects. Achieve dramatic lashes with this long-lasting and cruelty-free formula.",
+  "price": 799,
+  "category": "Beauty",
+  "stock": 99,
+  "images": [
+   {
+    "public_id": "seed:0",
+    "url": "https://cdn.dummyjson.com/product-images/beauty/essence-mascara-lash-princess/1.webp"
+   }
+  ],
+  "rating": 3
+ },
+ {
+  "name": "Eyeshadow Palette with Mirror",
+  "description": "The Eyeshadow Palette with Mirror offers a versatile range of eyeshadow shades for creating stunning eye looks. With a built-in mirror, it's convenient for on-the-go makeup application.",
+  "price": 1699,
+  "category": "Beauty",
+  "stock": 0,
+  "images": [
+   {
+    "public_id": "seed:0",
+    "url": "https://cdn.dummyjson.com/product-images/beauty/eyeshadow-palette-with-mirror/1.webp"
+   }
+  ],
+  "rating": 3
+ },
+ {
+  "name": "Calvin Klein CK One",
+  "description": "CK One by Calvin Klein is a classic unisex fragrance, known for its fresh and clean scent. It's a versatile fragrance suitable for everyday wear.",
+  "price": 4199,
+  "category": "Beauty",
+  "stock": 29,
+  "images": [
+   {
+    "public_id": "seed:0",
+    "url": "https://cdn.dummyjson.com/product-images/fragrances/calvin-klein-ck-one/1.webp"
+   },
+   {
+    "public_id": "seed:1",
+    "url": "https://cdn.dummyjson.com/product-images/fragrances/calvin-klein-ck-one/2.webp"
+   },
+   {
+    "public_id": "seed:2",
+    "url": "https://cdn.dummyjson.com/product-images/fragrances/calvin-klein-ck-one/3.webp"
+   }
+  ],
+  "rating": 4
+ },
+ {
+  "name": "Chanel Coco Noir Eau De",
+  "description": "Coco Noir by Chanel is an elegant and mysterious fragrance, featuring notes of grapefruit, rose, and sandalwood. Perfect for evening occasions.",
+  "price": 10999,
+  "category": "Beauty",
+  "stock": 58,
+  "images": [
+   {
+    "public_id": "seed:0",
+    "url": "https://cdn.dummyjson.com/product-images/fragrances/chanel-coco-noir-eau-de/1.webp"
+   },
+   {
+    "public_id": "seed:1",
+    "url": "https://cdn.dummyjson.com/product-images/fragrances/chanel-coco-noir-eau-de/2.webp"
+   },
+   {
+    "public_id": "seed:2",
+    "url": "https://cdn.dummyjson.com/product-images/fragrances/chanel-coco-noir-eau-de/3.webp"
+   }
+  ],
+  "rating": 4
+ },
+ {
+  "name": "Attitude Super Leaves Hand Soap",
+  "description": "Attitude Super Leaves Hand Soap is a natural and nourishing hand soap enriched with the goodness of super leaves. It cleanses and moisturizes your hands, leaving them feeling fresh and soft.",
+  "price": 799,
+  "category": "Beauty",
+  "stock": 94,
+  "images": [
+   {
+    "public_id": "seed:0",
+    "url": "https://cdn.dummyjson.com/product-images/skin-care/attitude-super-leaves-hand-soap/1.webp"
+   },
+   {
+    "public_id": "seed:1",
+    "url": "https://cdn.dummyjson.com/product-images/skin-care/attitude-super-leaves-hand-soap/2.webp"
+   },
+   {
+    "public_id": "seed:2",
+    "url": "https://cdn.dummyjson.com/product-images/skin-care/attitude-super-leaves-hand-soap/3.webp"
+   }
+  ],
+  "rating": 3
+ },
+ {
+  "name": "Annibale Colombo Bed",
+  "description": "The Annibale Colombo Bed is a luxurious and elegant bed frame, crafted with high-quality materials for a comfortable and stylish bedroom.",
+  "price": 161499,
+  "category": "Home",
+  "stock": 88,
+  "images": [
+   {
+    "public_id": "seed:0",
+    "url": "https://cdn.dummyjson.com/product-images/furniture/annibale-colombo-bed/1.webp"
+   },
+   {
+    "public_id": "seed:1",
+    "url": "https://cdn.dummyjson.com/product-images/furniture/annibale-colombo-bed/2.webp"
+   },
+   {
+    "public_id": "seed:2",
+    "url": "https://cdn.dummyjson.com/product-images/furniture/annibale-colombo-bed/3.webp"
+   }
+  ],
+  "rating": 5
+ },
+ {
+  "name": "Annibale Colombo Sofa",
+  "description": "The Annibale Colombo Sofa is a sophisticated and comfortable seating option, featuring exquisite design and premium upholstery for your living room.",
+  "price": 212499,
+  "category": "Home",
+  "stock": 60,
+  "images": [
+   {
+    "public_id": "seed:0",
+    "url": "https://cdn.dummyjson.com/product-images/furniture/annibale-colombo-sofa/1.webp"
+   },
+   {
+    "public_id": "seed:1",
+    "url": "https://cdn.dummyjson.com/product-images/furniture/annibale-colombo-sofa/2.webp"
+   },
+   {
+    "public_id": "seed:2",
+    "url": "https://cdn.dummyjson.com/product-images/furniture/annibale-colombo-sofa/3.webp"
+   }
+  ],
+  "rating": 4
+ },
+ {
+  "name": "Bedside Table African Cherry",
+  "description": "The Bedside Table in African Cherry is a stylish and functional addition to your bedroom, providing convenient storage space and a touch of elegance.",
+  "price": 25499,
+  "category": "Home",
+  "stock": 64,
+  "images": [
+   {
+    "public_id": "seed:0",
+    "url": "https://cdn.dummyjson.com/product-images/furniture/bedside-table-african-cherry/1.webp"
+   },
+   {
+    "public_id": "seed:1",
+    "url": "https://cdn.dummyjson.com/product-images/furniture/bedside-table-african-cherry/2.webp"
+   },
+   {
+    "public_id": "seed:2",
+    "url": "https://cdn.dummyjson.com/product-images/furniture/bedside-table-african-cherry/3.webp"
+   }
+  ],
+  "rating": 3
+ },
+ {
+  "name": "Decoration Swing",
+  "description": "The Decoration Swing is a charming addition to your home decor. Crafted with intricate details, it adds a touch of elegance and whimsy to any room.",
+  "price": 5099,
+  "category": "Home",
+  "stock": 47,
+  "images": [
+   {
+    "public_id": "seed:0",
+    "url": "https://cdn.dummyjson.com/product-images/home-decoration/decoration-swing/1.webp"
+   },
+   {
+    "public_id": "seed:1",
+    "url": "https://cdn.dummyjson.com/product-images/home-decoration/decoration-swing/2.webp"
+   },
+   {
+    "public_id": "seed:2",
+    "url": "https://cdn.dummyjson.com/product-images/home-decoration/decoration-swing/3.webp"
+   }
+  ],
+  "rating": 3
+ },
+ {
+  "name": "Family Tree Photo Frame",
+  "description": "The Family Tree Photo Frame is a sentimental and stylish way to display your cherished family memories. With multiple photo slots, it tells the story of your loved ones.",
+  "price": 2499,
+  "category": "Home",
+  "stock": 77,
+  "images": [
+   {
+    "public_id": "seed:0",
+    "url": "https://cdn.dummyjson.com/product-images/home-decoration/family-tree-photo-frame/1.webp"
+   }
+  ],
+  "rating": 5
+ },
+ {
+  "name": "House Showpiece Plant",
+  "description": "The House Showpiece Plant is an artificial plant that brings a touch of nature to your home without the need for maintenance. It adds greenery and style to any space.",
+  "price": 3399,
+  "category": "Home",
+  "stock": 28,
+  "images": [
+   {
+    "public_id": "seed:0",
+    "url": "https://cdn.dummyjson.com/product-images/home-decoration/house-showpiece-plant/1.webp"
+   },
+   {
+    "public_id": "seed:1",
+    "url": "https://cdn.dummyjson.com/product-images/home-decoration/house-showpiece-plant/2.webp"
+   },
+   {
+    "public_id": "seed:2",
+    "url": "https://cdn.dummyjson.com/product-images/home-decoration/house-showpiece-plant/3.webp"
+   }
+  ],
+  "rating": 5
+ },
+ {
+  "name": "American Football",
+  "description": "The American Football is a classic ball used in American football games. It is designed for throwing and catching, making it an essential piece of equipment for the sport.",
+  "price": 1699,
+  "category": "Sports",
+  "stock": 53,
+  "images": [
+   {
+    "public_id": "seed:0",
+    "url": "https://cdn.dummyjson.com/product-images/sports-accessories/american-football/1.webp"
+   }
+  ],
+  "rating": 5
+ },
+ {
+  "name": "Baseball Ball",
+  "description": "The Baseball Ball is a standard baseball used in baseball games. It features a durable leather cover and is designed for pitching, hitting, and fielding in the game of baseball.",
+  "price": 799,
+  "category": "Sports",
+  "stock": 0,
+  "images": [
+   {
+    "public_id": "seed:0",
+    "url": "https://cdn.dummyjson.com/product-images/sports-accessories/baseball-ball/1.webp"
+   }
+  ],
+  "rating": 3
+ },
+ {
+  "name": "Baseball Glove",
+  "description": "The Baseball Glove is a protective glove worn by baseball players. It is designed to catch and field the baseball, providing players with comfort and control during the game.",
+  "price": 2099,
+  "category": "Sports",
+  "stock": 22,
+  "images": [
+   {
+    "public_id": "seed:0",
+    "url": "https://cdn.dummyjson.com/product-images/sports-accessories/baseball-glove/1.webp"
+   },
+   {
+    "public_id": "seed:1",
+    "url": "https://cdn.dummyjson.com/product-images/sports-accessories/baseball-glove/2.webp"
+   },
+   {
+    "public_id": "seed:2",
+    "url": "https://cdn.dummyjson.com/product-images/sports-accessories/baseball-glove/3.webp"
+   }
+  ],
+  "rating": 4
+ },
+ {
+  "name": "Basketball",
+  "description": "The Basketball is a standard ball used in basketball games. It is designed for dribbling, shooting, and passing in the game of basketball, suitable for both indoor and outdoor play.",
+  "price": 1299,
+  "category": "Sports",
+  "stock": 75,
+  "images": [
+   {
+    "public_id": "seed:0",
+    "url": "https://cdn.dummyjson.com/product-images/sports-accessories/basketball/1.webp"
+   }
+  ],
+  "rating": 5
+ },
+ {
+  "name": "Bamboo Spatula",
+  "description": "The Bamboo Spatula is a versatile kitchen tool made from eco-friendly bamboo. Ideal for flipping, stirring, and serving various dishes.",
+  "price": 699,
+  "category": "Kitchen",
+  "stock": 37,
+  "images": [
+   {
+    "public_id": "seed:0",
+    "url": "https://cdn.dummyjson.com/product-images/kitchen-accessories/bamboo-spatula/1.webp"
+   }
+  ],
+  "rating": 3
+ },
+ {
+  "name": "Black Aluminium Cup",
+  "description": "The Black Aluminium Cup is a stylish and durable cup suitable for both hot and cold beverages. Its sleek black design adds a modern touch to your drinkware collection.",
+  "price": 499,
+  "category": "Kitchen",
+  "stock": 75,
+  "images": [
+   {
+    "public_id": "seed:0",
+    "url": "https://cdn.dummyjson.com/product-images/kitchen-accessories/black-aluminium-cup/1.webp"
+   },
+   {
+    "public_id": "seed:1",
+    "url": "https://cdn.dummyjson.com/product-images/kitchen-accessories/black-aluminium-cup/2.webp"
+   }
+  ],
+  "rating": 4
+ },
+ {
+  "name": "Black Whisk",
+  "description": "The Black Whisk is a kitchen essential for whisking and beating ingredients. Its ergonomic handle and sleek design make it a practical and stylish tool.",
+  "price": 799,
+  "category": "Kitchen",
+  "stock": 73,
+  "images": [
+   {
+    "public_id": "seed:0",
+    "url": "https://cdn.dummyjson.com/product-images/kitchen-accessories/black-whisk/1.webp"
+   }
+  ],
+  "rating": 4
+ }
+]

@@ -26,7 +26,8 @@
   "scripts": {
     "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
     "start": "nodemon -r dotenv/config --experimental-json-modules server.js",
-    "dev": "nodemon -r dotenv/config server.js"
+    "dev": "nodemon -r dotenv/config server.js",
+    "seed": "node -r dotenv/config scripts/seed.js"
   },
   "author": "Raj Diwate",
   "license": "ISC",
