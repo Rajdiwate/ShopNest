@@ -1,0 +1,7 @@
+{
+  "name": "buffer-equal-constant-time",
+  "version": "1.0.1-shim",
+  "description": "Drop-in for buffer-equal-constant-time, which reads Buffer.SlowBuffer and crashes on Node 25+",
+  "main": "index.js",
+  "license": "BSD-3-Clause"
+}
