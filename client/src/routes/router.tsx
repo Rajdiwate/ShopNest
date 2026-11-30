@@ -1,7 +1,8 @@
 import { lazy } from 'react';
 import { createBrowserRouter } from 'react-router';
 import { MainLayout } from '../components/templates/MainLayout';
-import { RequireAuth } from './guards';
+import { AuthLayout } from '../components/templates/AuthLayout';
+import { GuestOnly, RequireAuth } from './guards';
 import { RootLayout } from './RootLayout';
 import ErrorPage from '../pages/ErrorPage';
 
@@ -16,6 +17,13 @@ const OrderSuccessPage = lazy(() => import('../pages/shop/OrderSuccessPage'));
 const MyOrdersPage = lazy(() => import('../pages/shop/MyOrdersPage'));
 const OrderDetailPage = lazy(() => import('../pages/shop/OrderDetailPage'));
 const NotFoundPage = lazy(() => import('../pages/shop/NotFoundPage'));
+
+const AccountPage = lazy(() => import('../pages/account/AccountPage'));
+
+const LoginPage = lazy(() => import('../pages/auth/LoginPage'));
+const RegisterPage = lazy(() => import('../pages/auth/RegisterPage'));
+const ForgotPasswordPage = lazy(() => import('../pages/auth/ForgotPasswordPage'));
+const ResetPasswordPage = lazy(() => import('../pages/auth/ResetPasswordPage'));
 
 export const router = createBrowserRouter([
   {
@@ -37,9 +45,25 @@ export const router = createBrowserRouter([
               { path: 'orders', element: <MyOrdersPage /> },
               { path: 'orders/:id', element: <OrderDetailPage /> },
               { path: 'orders/:id/success', element: <OrderSuccessPage /> },
+              { path: 'account', element: <AccountPage /> },
             ],
           },
           { path: '*', element: <NotFoundPage /> },
+        ],
+      },
+      {
+        element: <AuthLayout />,
+        children: [
+          {
+            element: <GuestOnly />,
+            children: [
+              { path: 'login', element: <LoginPage /> },
+              { path: 'register', element: <RegisterPage /> },
+              { path: 'password/forgot', element: <ForgotPasswordPage /> },
+            ],
+          },
+          // The emailed link works whether or not someone is signed in.
+          { path: 'password/reset/:token', element: <ResetPasswordPage /> },
         ],
       },
     ],
