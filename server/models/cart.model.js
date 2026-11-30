@@ -17,13 +17,22 @@ const cartSchema = new mongoose.Schema({
         type: mongoose.Schema.ObjectId,
         ref: "Product",
       },
+      image: {
+        type: String,
+        default: "",
+      },
       quantity: {
         type: Number,
         default: 0,
       },
+      // Price of one unit; the line total is price * quantity.
       price: {
         type: Number,
         required: true,
+      },
+      stock: {
+        type: Number,
+        default: 0,
       },
     },
   ],
