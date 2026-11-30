@@ -2,7 +2,8 @@ import { lazy } from 'react';
 import { createBrowserRouter } from 'react-router';
 import { MainLayout } from '../components/templates/MainLayout';
 import { AuthLayout } from '../components/templates/AuthLayout';
-import { GuestOnly, RequireAuth } from './guards';
+import { AdminLayout } from '../components/templates/AdminLayout';
+import { GuestOnly, RequireAdmin, RequireAuth } from './guards';
 import { RootLayout } from './RootLayout';
 import ErrorPage from '../pages/ErrorPage';
 
@@ -24,6 +25,14 @@ const LoginPage = lazy(() => import('../pages/auth/LoginPage'));
 const RegisterPage = lazy(() => import('../pages/auth/RegisterPage'));
 const ForgotPasswordPage = lazy(() => import('../pages/auth/ForgotPasswordPage'));
 const ResetPasswordPage = lazy(() => import('../pages/auth/ResetPasswordPage'));
+
+const DashboardPage = lazy(() => import('../pages/admin/DashboardPage'));
+const AdminProductsPage = lazy(() => import('../pages/admin/AdminProductsPage'));
+const AdminProductFormPage = lazy(() => import('../pages/admin/AdminProductFormPage'));
+const AdminOrdersPage = lazy(() => import('../pages/admin/AdminOrdersPage'));
+const AdminOrderDetailPage = lazy(() => import('../pages/admin/AdminOrderDetailPage'));
+const AdminUsersPage = lazy(() => import('../pages/admin/AdminUsersPage'));
+const AdminReviewsPage = lazy(() => import('../pages/admin/AdminReviewsPage'));
 
 export const router = createBrowserRouter([
   {
@@ -64,6 +73,30 @@ export const router = createBrowserRouter([
           },
           // The emailed link works whether or not someone is signed in.
           { path: 'password/reset/:token', element: <ResetPasswordPage /> },
+        ],
+      },
+      {
+        path: 'admin',
+        element: <RequireAuth />,
+        children: [
+          {
+            element: <RequireAdmin />,
+            children: [
+              {
+                element: <AdminLayout />,
+                children: [
+                  { index: true, element: <DashboardPage /> },
+                  { path: 'products', element: <AdminProductsPage /> },
+                  { path: 'products/new', element: <AdminProductFormPage /> },
+                  { path: 'products/:id/edit', element: <AdminProductFormPage /> },
+                  { path: 'orders', element: <AdminOrdersPage /> },
+                  { path: 'orders/:id', element: <AdminOrderDetailPage /> },
+                  { path: 'users', element: <AdminUsersPage /> },
+                  { path: 'reviews', element: <AdminReviewsPage /> },
+                ],
+              },
+            ],
+          },
         ],
       },
     ],
