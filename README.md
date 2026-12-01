@@ -4,6 +4,10 @@ An online store built on the MERN stack. Shoppers browse and search the catalogu
 products, keep a cart, and pay online with Razorpay or with cash on delivery. Admins run the
 store from their own area of the app: products, orders, users and reviews.
 
+**Live demo:** https://client-zeta-ten-91.vercel.app. The web app is on Vercel and the API on
+Render's free plan, which sleeps when idle, so the first load can take up to a minute. Payments
+run in Razorpay test mode.
+
 ## Features
 
 - **Shop:** search, filters for category, price and rating, sorting, and product pages with reviews.
