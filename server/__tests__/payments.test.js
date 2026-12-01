@@ -49,7 +49,7 @@ const placeOrder = (paymentMethod, extra = {}) =>
 const setStatus = (orderId, status) => admin.put(`/api/admin/order/${orderId}`).send({ status })
 
 beforeAll(async () => {
-    await mongoose.connect(`${process.env.MONGODB_URI}/ecommerce_test`)
+    await mongoose.connect(process.env.MONGODB_URI, { dbName: "ecommerce_test" })
     await mongoose.connection.dropDatabase()
     const adminUser = await User.create({ name: "Admin", email: "admin@test.dev", password: "Admin@12345", role: "admin" })
     await User.create({ name: "Shopper", email: "shopper@test.dev", password: "Shopper@12345" })
