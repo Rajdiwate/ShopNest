@@ -16,7 +16,6 @@ const conf = {
     CloudinarySecret : String(process.env.CLOUDINARY_SECRET )
 }
 
-console.log("conf" , conf)
 
 export {conf}
 
